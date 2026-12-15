@@ -21,6 +21,19 @@
       "status": "live"
     },
     {
+      "slug": "desi-trucker",
+      "title": "Desi Trucker: Pindan Wale",
+      "tagline": "Haul the load, thread the traffic, back it in perfect.",
+      "description": "Run your own rig as a new owner-operator. Hitch up, weave through highway traffic for close-shave combos, reverse into the dock for three stars, and make the weekly kist on time. Unlock desi truck art, from Rabb Rakha to Buri Nazar.",
+      "repo": "../desi-trucker",
+      "buildScript": "build:site",
+      "outDir": "dist-site",
+      "image": "../desi-trucker/public/og.png",
+      "imageAlt": "Desi Trucker: a painted truck with desi slogans on a highway.",
+      "tags": ["3D", "Driving", "Simulation"],
+      "status": "live"
+    },
+    {
       "slug": "rishtedaar-seating",
       "title": "Rishtedaar Seating",
       "tagline": "Seat the feuding relatives so nobody fights.",
