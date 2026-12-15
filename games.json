@@ -19,6 +19,32 @@
       "imageAlt": "Shaadi Dash: a wedding crowd cheering under a festive hot air balloon on a red carpet.",
       "tags": ["Arcade", "Wedding", "Touch"],
       "status": "live"
+    },
+    {
+      "slug": "rishtedaar-seating",
+      "title": "Rishtedaar Seating",
+      "tagline": "Seat the feuding relatives so nobody fights.",
+      "description": "A new seating puzzle every day, the same for everyone. Keep Fufa-ji away from NRI Mama, get Talli Chacha near the bar, and paste your result in the family group.",
+      "repo": "../rishtedaar-seating",
+      "buildScript": "build:site",
+      "outDir": "dist-site",
+      "image": "../rishtedaar-seating/public/og.png",
+      "imageAlt": "Rishtedaar Seating: the bride and groom on stage above a table of wedding relatives.",
+      "tags": ["Daily puzzle", "Wedding", "Logic"],
+      "status": "live"
+    },
+    {
+      "slug": "golgappa-rush",
+      "title": "Golgappa Rush",
+      "tagline": "Fill to the line. Don't burst it.",
+      "description": "Run a golgappa thela at rush hour. Crack the puri, pick the pani, hold to pour and let go in the band before it bursts. Fifteen days on the thela, plus a new shift every day.",
+      "repo": "../golgappa-rush",
+      "buildScript": "build:site",
+      "outDir": "dist-site",
+      "image": "../golgappa-rush/public/og.png",
+      "imageAlt": "Golgappa Rush: green pani pouring from a matka into a puri at an evening street stall.",
+      "tags": ["Timing", "Street food", "Touch"],
+      "status": "live"
     }
   ]
 }
