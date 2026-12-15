@@ -10,8 +10,8 @@
     {
       "slug": "shaadi-dash",
       "title": "Shaadi Dash",
-      "tagline": "Run the baraat before the rishtedaars catch you.",
-      "description": "Dash down the wedding aisle, dodge the aunties, grab the shagun and see how far the baraat goes.",
+      "tagline": "Snatch the shagun. Reach your dulhan before the mob reaches you.",
+      "description": "Run the baraat street, snatch shagun lifafas from 18 rishtedaar, and outrun the mob that grows behind you. Make it to your dulhan and ride off on a ghodi, a tractor or a hot-air balloon.",
       "repo": "../shaadi-dash",
       "buildScript": "build:site",
       "outDir": "dist-site",
