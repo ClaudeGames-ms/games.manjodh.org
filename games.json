@@ -1,0 +1,24 @@
+{
+  "site": {
+    "name": "Manjodh's Games",
+    "promise": "Quick desi games. No install. Just tap and play.",
+    "url": "https://games.manjodh.org",
+    "home": "https://manjodh.org",
+    "description": "Quick desi games. No install. Just tap and play."
+  },
+  "games": [
+    {
+      "slug": "shaadi-dash",
+      "title": "Shaadi Dash",
+      "tagline": "Run the baraat before the rishtedaars catch you.",
+      "description": "Dash down the wedding aisle, dodge the aunties, grab the shagun and see how far the baraat goes.",
+      "repo": "../shaadi-dash",
+      "buildScript": "build:site",
+      "outDir": "dist-site",
+      "image": "src/card-shaadi-dash.png",
+      "imageAlt": "Shaadi Dash: a wedding crowd cheering under a festive hot air balloon on a red carpet.",
+      "tags": ["Arcade", "Wedding", "Touch"],
+      "status": "live"
+    }
+  ]
+}

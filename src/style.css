@@ -1,0 +1,85 @@
+:root {
+  color-scheme: light dark;
+  --maroon: #7a1226;
+  --maroon-deep: #4f0a19;
+  --marigold: #f2a900;
+  --marigold-soft: #ffd25e;
+  --cream: #fff6e4;
+  --bg: #fff6e4;
+  --surface: #ffffff;
+  --text: #2a0d14;
+  --muted: #6b4a50;
+  --line: #ecd9b4;
+  --accent: #7a1226;
+  --on-accent: #fff6e4;
+  --chip-bg: #fbe8bd;
+  --chip-text: #5a0f1f;
+  --focus: #1f4fd8;
+  --shadow: 0 10px 30px rgba(122, 18, 38, 0.14);
+  --font: ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a0a0f;
+    --surface: #2a1219;
+    --text: #fbeed6;
+    --muted: #c9a9ac;
+    --line: #4a2430;
+    --accent: #f2a900;
+    --on-accent: #2a0d14;
+    --chip-bg: #43202b;
+    --chip-text: #ffd98a;
+    --focus: #8fb0ff;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.5; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; background: var(--cream); color: var(--maroon); padding: 8px 12px; z-index: 10; }
+.wrap { width: min(100% - 32px, 960px); margin-inline: auto; }
+
+.hero { background: radial-gradient(120% 140% at 50% 0%, #9a1a33 0%, var(--maroon) 45%, var(--maroon-deep) 100%); color: var(--cream); text-align: center; padding: 18px 0 44px; position: relative; }
+.garland { height: 22px; margin-bottom: 26px; background:
+  radial-gradient(circle at 12px 11px, var(--marigold) 0 6px, transparent 6.5px),
+  radial-gradient(circle at 30px 11px, #e8742a 0 5px, transparent 5.5px);
+  background-size: 36px 22px; opacity: .95; }
+.eyebrow { margin: 0; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: var(--marigold-soft); font-weight: 700; }
+h1 { margin: 8px 0 10px; font-size: clamp(2.3rem, 9vw, 3.8rem); line-height: 1.05; letter-spacing: -.02em; font-weight: 800; }
+.promise { margin: 0 auto; max-width: 34ch; text-wrap: balance; font-size: clamp(1.05rem, 3.6vw, 1.3rem); color: #fde9c4; }
+
+main { padding: 34px 0 20px; }
+h2 { font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+.game { display: grid; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 18px; }
+.game .art { margin: 0; background: var(--maroon-deep); aspect-ratio: 1200 / 630; overflow: hidden; }
+.game .art img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.game .body { padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 10px; }
+.game h3 { margin: 0; font-size: 1.9rem; line-height: 1.1; letter-spacing: -.01em; }
+.tagline { margin: 0; font-size: 1.1rem; font-weight: 600; }
+.desc { margin: 0; color: var(--muted); }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 2px 0 6px; }
+.tags li { background: var(--chip-bg); color: var(--chip-text); font-size: .8rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; }
+.play { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 1.1rem; text-decoration: none; box-shadow: 0 4px 0 rgba(0,0,0,.25); transition: transform .12s; }
+.play:hover { transform: translateY(-2px); }
+.play:active { transform: translateY(2px); box-shadow: none; }
+.play svg { width: 16px; height: 16px; fill: currentColor; }
+.soon { border: 2px dashed var(--line); border-radius: 22px; padding: 26px 20px; text-align: center; }
+.soon h3 { margin: 0 0 4px; font-size: 1.25rem; }
+.soon p { margin: 0; color: var(--muted); }
+
+footer { text-align: center; padding: 28px 0 40px; color: var(--muted); font-size: .92rem; }
+footer a { color: var(--accent); font-weight: 700; }
+
+.notfound { min-height: 70vh; display: grid; place-content: center; text-align: center; gap: 10px; padding: 40px 20px; }
+.notfound h1 { color: var(--accent); font-size: 4rem; margin: 0; }
+.notfound .play { align-self: center; justify-self: center; }
+
+@media (min-width: 720px) {
+  .game .body { padding: 28px 34px 34px; }
+  .game h3 { font-size: 2.5rem; }
+  .hero { padding-bottom: 60px; }
+}
+@media (prefers-reduced-motion: reduce) { .play { transition: none; } }
