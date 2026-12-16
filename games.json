@@ -23,13 +23,13 @@
     {
       "slug": "desi-trucker",
       "title": "Desi Trucker: Pindan Wale",
-      "tagline": "Haul the load, thread the traffic, back it in perfect.",
-      "description": "Run your own rig as a new owner-operator. Hitch up, weave through highway traffic for close-shave combos, reverse into the dock for three stars, and make the weekly kist on time. Unlock desi truck art, from Rabb Rakha to Buri Nazar.",
+      "tagline": "Hitch the trala, take NH-44, back it into the mandi.",
+      "description": "Your own painted truck out of Transport Nagar, Ludhiana. Hitch the trala, overtake tractor-trolleys and dodge the cow in the fast lane, reverse into Khanna Anaaj Mandi for three stars, and pay the weekly kist on time. Unlock truck art, jhalar and pressure horns.",
       "repo": "../desi-trucker",
       "buildScript": "build:site",
       "outDir": "dist-site",
       "image": "../desi-trucker/public/og.png",
-      "imageAlt": "Desi Trucker: a painted truck with desi slogans on a highway.",
+      "imageAlt": "Desi Trucker: an orange Punjab truck with a Rabb Rakha crown and a tarp-covered trala on NH-44.",
       "tags": ["3D", "Driving", "Simulation"],
       "status": "live"
     },
