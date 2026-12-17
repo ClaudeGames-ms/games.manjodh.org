@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web games platform: plan</title>
+<style>
+  :root {
+    --bg: #fbf7f2; --surface: #ffffff; --ink: #1f1a17; --muted: #6b625b; --line: #e8dfd5;
+    --accent: #9b2335; --accent-soft: #f6e3e5; --gold: #b7791f; --gold-soft: #fbf0dc;
+    --ok: #2f6f4f; --ok-soft: #e2f1e8;
+  }
+  [data-theme="dark"] {
+    --bg: #171311; --surface: #211b18; --ink: #f2ebe4; --muted: #a89d93; --line: #3a312c;
+    --accent: #e8798a; --accent-soft: #3a2027; --gold: #e3b25b; --gold-soft: #35291a;
+    --ok: #7cc6a0; --ok-soft: #1d3127;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #171311; --surface: #211b18; --ink: #f2ebe4; --muted: #a89d93; --line: #3a312c;
+      --accent: #e8798a; --accent-soft: #3a2027; --gold: #e3b25b; --gold-soft: #35291a;
+      --ok: #7cc6a0; --ok-soft: #1d3127;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 "Iowan Old Style", "Palatino Linotype", Georgia, serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 56px 24px 80px; }
+  .kicker, h2, h3, table, .meta, button, .tag { font-family: -apple-system, "Segoe UI", system-ui, sans-serif; }
+  .kicker { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; color: var(--accent); font-weight: 650; }
+  h1 { font-size: 40px; line-height: 1.15; margin: 8px 0 12px; letter-spacing: -.01em; }
+  .meta { color: var(--muted); font-size: 14px; margin-bottom: 36px; }
+  h2 { font-size: 21px; margin: 48px 0 12px; padding-top: 20px; border-top: 1px solid var(--line); letter-spacing: -.005em; }
+  h3 { font-size: 16px; margin: 24px 0 6px; }
+  p { margin: 0 0 14px; }
+  .lede { font-size: 19px; }
+  .callout { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 18px 22px; border-radius: 6px; margin: 20px 0; }
+  .callout p:last-child { margin: 0; }
+  .callout.gold { background: var(--gold-soft); border-color: var(--gold); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; margin: 12px 0 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 650; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  tr:last-child td { border-bottom: 0; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 650; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .tag.warn { background: var(--gold-soft); color: var(--gold); }
+  .tag.no { background: var(--accent-soft); color: var(--accent); }
+  ol.steps { padding-left: 22px; } ol.steps li { margin-bottom: 12px; }
+  code { font: 13px ui-monospace, Menlo, monospace; background: var(--surface); border: 1px solid var(--line); padding: 1px 5px; border-radius: 4px; }
+  button.theme { position: fixed; top: 16px; right: 16px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; font-size: 13px; cursor: pointer; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 13px; font-family: -apple-system, system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<button class="theme" onclick="const r=document.documentElement;const d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=d?'light':'dark'">Light / dark</button>
+<main>
+  <div class="kicker">Projects · idea · plan</div>
+  <h1>One website for our games: plan</h1>
+  <div class="meta">Written 15 December 2026 for Manjodh. Status: proposal, with one decision made. Nothing is deployed.</div>
+
+  <div class="callout gold">
+    <p><strong>Decided 15 Dec 2026 (Manjodh):</strong> launch at <code>games.manjodh.org</code>. The lobby at
+    <code>/</code> shows all our games, and each game opens on the same domain at its own path, starting with
+    <code>/shaadi-dash/</code>. That settles decisions 1 and 2 below and takes the platform shape from
+    option C toward a lobby now. Still open: how plays are counted, ads, the kids level on portals, which
+    portal, the threshold numbers, and whether Arcade's games join the site later (option A).</p>
+  </div>
+
+  <p class="lede">The idea is a website where people play our games in one place. It's a good idea,
+  but it's the second step. You already have a platform built, Project Arcade, and no player has used it
+  yet. What's missing is players, not another platform. So the first step is to put one finished game,
+  Shaadi Dash, in front of real people and measure what they do. Choose the platform's shape after that.</p>
+
+  <div class="callout">
+    <p><strong>Recommendation.</strong> Launch Shaadi Dash on its own at a <code>manjodh.org</code>
+    subdomain. Count plays with the anonymous method Arcade already uses, and submit it to one web game
+    portal. Then, at a set decision point, pick one of the three platform options below, using what you
+    measured. Until then, a "More games" link is the whole platform.</p>
+  </div>
+
+  <h2>What exists today</h2>
+  <table>
+    <tr><th>Thing</th><th>State</th><th>Can it go on a web platform?</th></tr>
+    <tr><td><strong>Shaadi Dash</strong></td><td>Built and committed today (15 Dec). Web game: TypeScript and Canvas 2D, 18 characters, 6 endings, 157 tests.</td><td><span class="tag ok">Ready</span> It's the only web-ready game that's yours.</td></tr>
+    <tr><td><strong>Project Arcade</strong></td><td>A mobile app (React Native and Expo). Every Release 1 feature is coded. Phases 4–7 (accounts, ranked play, shop, challenge links) are built ahead of the gate on branches. It has never been released or played by anyone outside. PRD v1.8.</td><td><span class="tag warn">With work</span> The game logic in <code>engine/</code> is plain TypeScript with no React Native, so Snake Sprint, Mini Golf, Block Fit and the others could run on the web. Each would need a new web renderer. Its PRD currently says "not a web-game portal".</td></tr>
+    <tr><td>LinkedIn Games</td><td>Web app that copies LinkedIn's named puzzles (Zip, Queens…).</td><td><span class="tag no">No</span> It copies named existing games. It could only go on after a rework into original puzzles with their own names.</td></tr>
+    <tr><td>Patangbaaz</td><td>Sourav's VS Code game.</td><td><span class="tag no">No</span> Sourav owns it, and it isn't to be published.</td></tr>
+    <tr><td>After Hours, Desi Trucker</td><td>Concepts only, no code.</td><td><span class="tag no">Not yet</span> These can't count toward a catalogue.</td></tr>
+  </table>
+  <p>Note: the Project Arcade row in <code>Projects_Index.md</code> still says "Phase 0". The workspace
+  is much further along than that, so update the row from that project's own session.</p>
+
+  <h2>Step 1: launch Shaadi Dash on its own</h2>
+  <ol class="steps">
+    <li><strong>Host it</strong> as a static Vite build on Vercel, at a subdomain such as
+    <code>shaadidash.manjodh.org</code>. That follows the pattern of your other sites and Arcade's domain
+    decision, so the launch doesn't have to wait for the brand name.</li>
+    <li><strong>Make it shareable.</strong> Add a share image and title for WhatsApp and Instagram link
+    previews, plus a "Share your ending" button on the win card. Sharing is the only free way to reach
+    players.</li>
+    <li><strong>Count anonymously.</strong> Use the method from Arcade decision D2: the game counts its
+    own milestones (run started, level 1 won, came back on a later day, reached level 5, ending seen) and
+    sends only anonymous counts, only after the player agrees. Use the same service, Simple Analytics. Its
+    trial is still open in Arcade, so this launch can be that trial.</li>
+    <li><strong>No ads at launch.</strong> The ad stub stays switched off. Arcade put ads off until it had
+    an age question (P-35), and the same legal question applies here.</li>
+    <li><strong>Submit to one web game portal</strong> for reach. CrazyGames and Poki are the obvious
+    ones. Their submission terms, exclusivity and content rules are <em>to check</em>, not assumed:
+    read them before choosing.</li>
+  </ol>
+
+  <h2>Step 2: the decision point</h2>
+  <p>Read the counts once a set number of plays have come in, not on a calendar date, as Arcade does.
+  Set the threshold numbers before launch so the result can't be argued with afterwards. Three questions
+  to answer:</p>
+  <ul>
+    <li>Do people find it and finish level 1? <em>(A problem with the game or with reach)</em></li>
+    <li>Do they come back on a later day? <em>(A reason for a platform to exist)</em></li>
+    <li>Where did the plays come from: shares, the portal, or search? <em>(Who the platform is for)</em></li>
+  </ul>
+
+  <h2>Step 3: pick the platform's shape</h2>
+  <table>
+    <tr><th>Option</th><th>What it is</th><th>For</th><th>Against</th></tr>
+    <tr><td><strong>A. Arcade goes web too</strong><br><span class="tag warn">my lean</span></td>
+      <td>One brand. The website is Arcade's front door: Shaadi Dash plus Arcade's games, rebuilt with web
+      renderers on the shared engine. The app comes later, for players who want more.</td>
+      <td>One brand to grow, not two. People play without installing anything. Arcade's own gate needs
+      5,000 organic installs, and players from the web would help fill it.</td>
+      <td>Changes Arcade's PRD ("not a web-game portal", Android and iOS only). Every game needs a web
+      renderer. Shaadi Dash's style doesn't match Arcade's style lock.</td></tr>
+    <tr><td><strong>B. A separate desi web brand</strong></td>
+      <td>A new site for desi-life games (Shaadi Dash first). Arcade stays mobile, as its PRD says.</td>
+      <td>A clear theme and a clear audience. Arcade doesn't change.</td>
+      <td>One person growing two hubs. It needs 2–3 desi web games, and today there is 1.</td></tr>
+    <tr><td><strong>C. No platform yet</strong></td>
+      <td>Each game is its own site, with a "More games" footer linking the others.</td>
+      <td>Close to free. Doesn't block A or B.</td>
+      <td>No shared progress, so there's no reason to try a second game beyond curiosity.</td></tr>
+  </table>
+  <p>C is the default until the decision point. I lean toward A because you're one person and can't grow
+  two brands at once. But A changes Arcade's PRD, and that decision is yours.</p>
+
+  <h2>How it would be built (if A or B)</h2>
+  <ul>
+    <li><strong>Shell:</strong> a static site (Astro, as on the Sarna site) with a lobby, a page for
+    each game (good for search) and share links.</li>
+    <li><strong>Games:</strong> each game is a static build under <code>/games/&lt;slug&gt;/</code> and
+    still runs on its own, so the same build can go to portals.</li>
+    <li><strong>Shared layer:</strong> a small layer every game uses, for saves, anonymous counts, share
+    and the ad interface. Shaadi Dash's <code>AdService</code> and save code are where it starts.</li>
+    <li><strong>No backend at first.</strong> Shared progress across games lives on the device, as in
+    Arcade Release 1.</li>
+  </ul>
+
+  <h2>Decisions for you</h2>
+  <table>
+    <tr><th>#</th><th>Decision</th><th>My default</th></tr>
+    <tr><td>1</td><td>Launch Shaadi Dash on its own before any platform work?</td><td>Yes</td></tr>
+    <tr><td>2</td><td>Subdomain</td><td><code>shaadidash.manjodh.org</code></td></tr>
+    <tr><td>3</td><td>Counting method</td><td>Arcade's anonymous counts (D2), via Simple Analytics</td></tr>
+    <tr><td>4</td><td>Ads at launch</td><td>Off</td></tr>
+    <tr><td>5</td><td>Keep the Bachcha Party kick in the public build?</td><td>Keep it on your own site. Check each portal's content rules before submitting there.</td></tr>
+    <tr><td>6</td><td>Which portal</td><td>Decide after reading CrazyGames' and Poki's terms</td></tr>
+    <tr><td>7</td><td>Threshold numbers for the decision point</td><td>Set them before launch, in this file</td></tr>
+    <tr><td>8</td><td>Platform shape at the decision point</td><td>C until then, lean A</td></tr>
+  </table>
+
+  <div class="callout gold">
+    <p><strong>Before the public launch:</strong> check that "Shaadi Dash" isn't taken on the Play Store or on
+    portals. Nobody has heard the audio yet. Do one hand-played pass on a real phone.</p>
+  </div>
+
+  <footer>Sources checked for this plan: the Project Arcade README and <code>engine/README.md</code>, and
+  PRD v1.8 §1, §11, §18 (in <code>~/Development/Dev/ME/project-arcade</code>), plus the Shaadi Dash repo.
+  Nothing about portals or revenue is stated as fact here, because none of it has been checked yet.</footer>
+</main>
+</body>
+</html>
