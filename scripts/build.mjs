@@ -81,7 +81,8 @@ ${index ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical" 
 <link rel="stylesheet" href="${cssUrl}">
 </head>`;
 
-const footer = ''; // no personal name or link on the site (Manjodh, 21 Dec 2026)
+// No personal name on the site (21 Dec 2026). The footer only points at the public repo, for anyone who wants to help.
+const footer = site.repo ? `<footer><div class="wrap">This site is open source. Found a bug or have an idea? <a href="${site.repo}">Contribute on GitHub</a></div></footer>` : '';
 
 const card = (g) => `<article class="game">
   <figure class="art"><img src="${g._image}" alt="${esc(g.imageAlt)}" width="1200" height="630" loading="eager"></figure>
