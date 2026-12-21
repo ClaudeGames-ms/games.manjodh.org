@@ -18,7 +18,7 @@
       "image": "src/card-shaadi-dash.png",
       "imageAlt": "Shaadi Dash: a wedding crowd cheering under a festive hot air balloon on a red carpet.",
       "tags": ["Arcade", "Wedding", "Touch"],
-      "status": "live"
+      "status": "hold"
     },
     {
       "slug": "desi-trucker",
@@ -44,7 +44,7 @@
       "image": "../rishtedaar-seating/public/og.png",
       "imageAlt": "Rishtedaar Seating: the bride and groom on stage above a table of wedding relatives.",
       "tags": ["Daily puzzle", "Wedding", "Logic"],
-      "status": "live"
+      "status": "hold"
     },
     {
       "slug": "golgappa-rush",
@@ -57,7 +57,7 @@
       "image": "../golgappa-rush/public/og.png",
       "imageAlt": "Golgappa Rush: green pani pouring from a matka into a puri at an evening street stall.",
       "tags": ["Timing", "Street food", "Touch"],
-      "status": "live"
+      "status": "hold"
     }
   ]
 }
