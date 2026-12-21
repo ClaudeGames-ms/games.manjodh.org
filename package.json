@@ -2,12 +2,13 @@
   "name": "games.manjodh.org",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Lobby for Manjodh's web games. Static output in dist/ is committed and served by Vercel.",
   "engines": { "node": ">=20" },
   "scripts": {
     "build": "node scripts/build.mjs",
     "preview": "node scripts/serve.mjs dist 4400",
-    "release": "node scripts/build.mjs && git add -A dist && git commit -m \"Release the games site\" && git push"
+    "release": "node scripts/build.mjs && git add -A dist && git commit -m \"Release the games site\" && git push && vercel deploy --prod --yes"
   }
 }

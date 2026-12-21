@@ -1,35 +1,45 @@
 # games.manjodh.org
 
-Lobby for Manjodh's web games. `/` is the lobby, each game lives at `/<slug>/` (first: `/shaadi-dash/`).
-Plain HTML and CSS, no framework, no runtime JS. Static output in `dist/` is committed and served by Vercel with no build step.
+**Desi Games**: quick desi games that play in the browser. No install.
 
-## Layout
+Live at **https://games.manjodh.org**. `/` is the lobby, and each game lives at `/<slug>/`.
 
-- `games.json`: site name/promise (one place, placeholder brand) and the games registry (slug, title, tagline, description, repo, buildScript, outDir, image, tags, status).
-- `scripts/build.mjs`: builds `dist/`.
-- `scripts/serve.mjs`: tiny static server (`npm run preview`, port 4400).
-- `src/`: stylesheet, favicon, OG image, fallback card art.
-- `vercel.json`: no framework, `dist` output, clean URLs, long cache for `/assets/` and `/<slug>/assets/`, short cache for HTML. No noindex.
+| Game | Path | Status |
+|---|---|---|
+| Desi Trucker: Pindan Wale | [/desi-trucker](https://games.manjodh.org/desi-trucker) | Live |
+| Shaadi Dash, Rishtedaar Seating, Golgappa Rush | | On hold |
+
+Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md). Found a bug? [Open an issue](https://github.com/ClaudeGames-ms/games.manjodh.org/issues).
+
+## How it works
+
+- Plain HTML and CSS, no framework and no runtime JS in the lobby.
+- `dist/` is the finished site and is committed. Vercel serves it as-is, with no build step on the server (`vercel.json`). `.vercelignore` uploads only `dist/` and `vercel.json`.
+- `games.json` holds the site name and the games list (slug, title, tagline, description, repo, build script, output folder, card image, tags, status). Only games with `status: "live"` are built and listed.
+
+| Path | What it is |
+|---|---|
+| `scripts/build.mjs` | Builds `dist/`: each live game, then the lobby, 404, sitemap and robots |
+| `scripts/serve.mjs` | Small static server for `npm run preview` (port 4400) |
+| `src/` | Lobby stylesheet, favicon, share image, fallback card art |
+| `vercel.json` | Clean URLs, long cache for hashed `assets/`, short cache for HTML |
 
 ## Build
 
-`npm run build` does, for each game with `status: "live"`:
-1. runs `npm run build:site` in the game repo (sibling folder, e.g. `../shaadi-dash`),
-2. copies its `dist-site/` into `dist/<slug>/`,
-3. uses the game's `public/og.png` as the card art if present, else the fallback in `src/`.
+`npm run build` does this for each live game:
 
-It then writes the lobby, `404.html`, `sitemap.xml` and `robots.txt`. A failed game build or missing output aborts and deletes `dist/`.
+1. runs the game's `buildScript` (for example `npm run build:site`) in its repo, a sibling folder such as `../desi-trucker`;
+2. copies the game's output folder into `dist/<slug>/`;
+3. uses the game's `public/og.png` as its card art, or the fallback in `src/`.
 
-To add a game: add an entry to `games.json` (it must serve under `/<slug>/` via `--base=/<slug>/`), then build.
+It then writes the lobby, `404.html`, `sitemap.xml` and `robots.txt`. If any game fails to build, the build stops and deletes `dist/`.
+
+To add a game: add it to `games.json` with `status: "live"`. The game must build for the `/<slug>/` path (`--base=/<slug>/`). Then run the build.
 
 ## Release
 
-`npm run release` = build, `git add -A dist`, commit, `git push`. Run it only once the remote exists and deployment is approved.
+`npm run release` runs the build, commits `dist/`, pushes to GitHub, and deploys to Vercel production (`vercel deploy --prod`). It needs the Vercel CLI, logged in to the `manjodh-org` team. The project is `games-manjodh-org`, and the custom domain is `games.manjodh.org` (a CNAME to Vercel).
 
-## Deploy (one time, not done yet)
+## Licence
 
-1. Create the GitHub repo `manjodh-org/games.manjodh.org` and add it: `git remote add origin git@github.com:manjodh-org/games.manjodh.org.git`; `git push -u origin main`.
-2. Vercel: import that repo as a new project. Framework preset Other, leave build and install commands empty, output directory `dist` (all set by `vercel.json`).
-3. Add the domain `games.manjodh.org` to the Vercel project.
-4. DNS for manjodh.org: add a CNAME record `games` pointing to `cname.vercel-dns.com` (or the value Vercel shows).
-5. Confirm the brand name in `games.json` (`site.name`) before sharing widely, then rebuild.
+The site code is MIT (see [LICENSE](LICENSE)). The 3D models, textures, sounds and libraries inside each game keep their own licences, listed in that game's `CREDITS.md`.
