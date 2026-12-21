@@ -81,7 +81,7 @@ ${index ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical" 
 <link rel="stylesheet" href="${cssUrl}">
 </head>`;
 
-const footer = `<footer><div class="wrap">Made by <a href="${site.home}">Manjodh</a> &middot; <a href="${site.home}">manjodh.org</a></div></footer>`;
+const footer = ''; // no personal name or link on the site (Manjodh, 21 Dec 2026)
 
 const card = (g) => `<article class="game">
   <figure class="art"><img src="${g._image}" alt="${esc(g.imageAlt)}" width="1200" height="630" loading="eager"></figure>
