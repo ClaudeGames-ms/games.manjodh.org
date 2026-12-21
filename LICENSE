@@ -19,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Third-party assets are not covered by this licence. The 3D models, textures,
-skies, sounds and libraries inside each built game (dist/<game>/) keep their
-own licences (CC0, CC-BY, MIT and similar), listed with their authors in that
-game's CREDITS.md, for example dist/desi-trucker/assets/CREDITS.md.
