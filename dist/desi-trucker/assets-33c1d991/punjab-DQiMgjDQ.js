@@ -1,0 +1,1 @@
+export{n as punjabWorld}from"./punjab-Brp_JbNj.js";
