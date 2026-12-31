@@ -1,1 +1,0 @@
-export{n as punjabWorld}from"./punjab-B7qByVlP.js";
