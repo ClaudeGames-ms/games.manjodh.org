@@ -1,0 +1,1 @@
+var e={full:0,slow:1e3/30,still:250},t=5,n=class{key=``;awake=-1e9;drawn=-1e9;owed=0;wake(){this.drawn=-1e9}due(n,r,i,a=!1){return(i!==this.key||a)&&(this.key=i,this.awake=n),r!==`full`&&n-this.awake>1500&&n-this.drawn<e[r]-t?!1:(this.drawn=n,!0)}time(e,t){if(this.owed+=e,!t)return 0;let n=Math.min(.1,this.owed);return this.owed=0,n}};export{n as t};

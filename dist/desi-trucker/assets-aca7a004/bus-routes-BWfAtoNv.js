@@ -1,0 +1,1 @@
+var e={id:`town`,name:`Town hop`,stops:[{id:`dhaba`,name:`Dhaba halt`,kind:`halt`,s:852,len:15,waitT:11.2,shelter:`none`},{id:`khanna`,name:`Khanna`,kind:`halt`,s:1482,len:15,waitT:11.2,shelter:`own`},{id:`phagwara-mor`,name:`Phagwara Mor`,kind:`halt`,s:2137,len:15,waitT:11.2,shelter:`own`}]};export{e as t};

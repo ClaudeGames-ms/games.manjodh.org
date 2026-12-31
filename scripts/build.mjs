@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { versionAssets } from './version-assets.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -48,6 +49,7 @@ for (const g of live) {
   const out = join(repo, g.outDir);
   if (!existsSync(join(out, 'index.html'))) fail(`${g.slug}: expected ${out}/index.html after build`);
   cpSync(out, join(dist, g.slug), { recursive: true });
+  try { console.log(`${g.slug}: ${versionAssets(join(dist, g.slug)).name}`); } catch (e) { fail(`${g.slug}: ${e.message}`); }
   // Card art: prefer the game's own share image, else the committed fallback crop.
   const og = join(repo, 'public/og.png');
   g._image = existsSync(og) ? (cpSync(og, join(root, '.tmp-card.png')), asset('.tmp-card.png', `card-${g.slug}.png`)) : asset(g.image, `card-${g.slug}.png`);

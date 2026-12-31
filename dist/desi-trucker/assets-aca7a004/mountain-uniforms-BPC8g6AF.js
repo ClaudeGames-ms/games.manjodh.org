@@ -1,0 +1,1 @@
+var e={lampGain:{value:1},time:{value:0}};export{e as t};
