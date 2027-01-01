@@ -1,0 +1,1 @@
+export{o as routeOfId}from"./bus-routes-CLWMLv3z.js";
