@@ -1,0 +1,57 @@
+/* Claude Games. One screen, no scrolling: the game's own world fills it, and the strip along the foot changes where you are.
+   The black and yellow kerb of the highway in the game marks the place that is picked. */
+@font-face { font-family: "Mona Sans"; src: url("/assets/mona-sans-28e03736.woff2") format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+:root { --ink: #1c1503; --paint: #ffc21a; --white: #fff; --night: #0a1a20; --pad: clamp(18px, 3.2vw, 52px); --strip: clamp(104px, 17svh, 168px); }
+* { box-sizing: border-box; margin: 0; }
+html { height: 100%; background: var(--night); -webkit-text-size-adjust: 100%; }
+body { position: relative; height: 100svh; min-height: 400px; overflow: hidden; display: grid; grid-template-rows: auto 1fr var(--strip); color: var(--white); font-family: "Mona Sans", system-ui, sans-serif; font-size: 18px; line-height: 1.45; }
+a { color: inherit; } a, button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+
+/* the world */
+.world { position: absolute; inset: 0 0 var(--strip); z-index: -1; overflow: hidden; background: var(--night); }
+.world img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); opacity: 0; transform: scale(1.05); transition: opacity .55s ease, transform 1.4s cubic-bezier(.2, .7, .2, 1); }
+.world img.on { opacity: 1; transform: none; }
+.world::after { content: ""; position: absolute; inset: 0; background: linear-gradient(78deg, rgba(8, 20, 26, .84) 0%, rgba(8, 20, 26, .62) 26%, rgba(8, 20, 26, .2) 48%, transparent 62%), linear-gradient(180deg, rgba(8, 20, 26, .42), transparent 20%); }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: clamp(14px, 2.4svh, 26px) var(--pad); }
+.brand { display: inline-flex; align-items: center; gap: 11px; font-size: 20px; font-weight: 750; font-stretch: 112%; letter-spacing: -.01em; text-decoration: none; }
+.brand svg { width: 30px; height: 30px; }
+.source { font-size: 16px; font-weight: 550; text-decoration-thickness: 1px; text-underline-offset: 4px; padding: 8px 0; }
+
+main { align-self: end; padding: 0 var(--pad) clamp(20px, 4.6svh, 52px); max-width: calc(780px + var(--pad)); }
+h1 { font-size: clamp(44px, min(8.2vw, 15svh), 124px); font-weight: 850; font-stretch: 122%; line-height: .9; letter-spacing: -.035em; text-wrap: balance; }
+.line { margin-top: clamp(12px, 2.2svh, 22px); max-width: 27em; min-height: 2.9em; font-size: clamp(17px, 1.45vw, 21px); font-weight: 480; text-wrap: pretty; }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: clamp(14px, 2.6svh, 28px); }
+.play { display: inline-flex; align-items: center; gap: 13px; padding: 17px 30px 17px 26px; border-radius: 6px; background: var(--paint); color: var(--ink); font-size: 21px; font-weight: 800; font-stretch: 112%; line-height: 1; text-decoration: none; transition: background .15s, transform .15s; }
+.play svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.play:hover { background: #ffd454; } .play:active { transform: translateY(2px); }
+.free { font-size: 16px; font-weight: 500; }
+
+/* the strip */
+.places { display: flex; list-style: none; padding: 0; background: var(--night); overflow: auto hidden; scrollbar-width: none; }
+.places::-webkit-scrollbar { display: none; }
+.places li { flex: 1 0 0; min-width: 132px; transition: flex-grow .35s cubic-bezier(.2, .7, .2, 1); } .places li:has([aria-pressed="true"]) { flex-grow: 1.55; }
+.places button { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: var(--white); font: inherit; text-align: left; cursor: pointer; overflow: hidden; }
+.places button:focus-visible { outline-offset: -5px; z-index: 1; }
+.places img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); filter: saturate(.75) brightness(.72); transition: filter .25s; }
+.places span { position: absolute; inset: auto 0 0; padding: 34px 14px 12px; background: linear-gradient(transparent, rgba(8, 20, 26, .88)); font-size: 16px; font-weight: 650; line-height: 1.15; }
+.places button:hover img, .places [aria-pressed="true"] img { filter: none; }
+.places [aria-pressed="true"]::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 9px; background: repeating-linear-gradient(115deg, var(--paint) 0 20px, #14130f 20px 40px); }
+
+/* a phone held upright: the vehicle above, the words under it */
+@media (max-aspect-ratio: 4/5) {
+  :root { --strip: clamp(92px, 14svh, 128px); }
+  .world img { height: 66%; object-position: 50% 50%; }
+  .world::after { background: linear-gradient(180deg, rgba(8, 20, 26, .5), transparent 16%, transparent 40%, rgba(10, 26, 32, .7) 55%, var(--night) 65.5%); }
+  .line { min-height: 4.4em; } .places li { min-width: 36vw; } h1 { font-size: clamp(42px, 14.6vw, 104px); }
+}
+/* a phone on its side */
+@media (max-height: 480px) {
+  :root { --strip: 74px; } body { min-height: 300px; } header { padding-block: 10px; } h1 { font-size: 46px; } .line { margin-top: 8px; font-size: 16px; line-height: 1.35; min-height: 2.7em; } .go { margin-top: 10px; } .play { padding: 13px 22px 13px 19px; font-size: 18px; } main { padding-bottom: 14px; } .places span { padding: 18px 10px 8px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } .world img { transform: none; } }
+
+.lost main { max-width: none; }
+
+.lost { grid-template-rows: auto 1fr; } .lost .world { bottom: 0; } .lost h1 { font-size: clamp(40px, min(7vw, 15svh), 104px); }

@@ -10,7 +10,7 @@ Thanks for wanting to help. This repo is the lobby for [games.manjodh.org](https
 - your device and browser (for example "Android, Chrome" or "MacBook, Safari");
 - a screenshot if you can.
 
-Ideas for new games, levels or desi details are welcome as issues too.
+Ideas for new games, levels or details are welcome as issues too.
 
 ## Change the lobby
 

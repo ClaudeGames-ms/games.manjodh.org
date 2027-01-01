@@ -1,11 +1,11 @@
 {
   "site": {
-    "name": "Desi Games",
-    "promise": "Quick desi games. No install. Just tap and play.",
+    "name": "Claude Games",
+    "promise": "Free games that run in your browser.",
     "url": "https://games.manjodh.org",
     "home": "https://manjodh.org",
     "repo": "https://github.com/ClaudeGames-ms/games.manjodh.org",
-    "description": "Quick desi games. No install. Just tap and play."
+    "description": "Free games that run in your browser. Nothing to install. Drive painted trucks, tractors, 4x4s and a town bus across Punjab."
   },
   "games": [
     {
@@ -18,7 +18,11 @@
       "outDir": "dist-site",
       "image": "src/card-shaadi-dash.png",
       "imageAlt": "Shaadi Dash: a wedding crowd cheering under a festive hot air balloon on a red carpet.",
-      "tags": ["Arcade", "Wedding", "Touch"],
+      "tags": [
+        "Arcade",
+        "Wedding",
+        "Touch"
+      ],
       "status": "hold"
     },
     {
@@ -31,8 +35,89 @@
       "outDir": "dist-site",
       "image": "../desi-trucker/public/og.png",
       "imageAlt": "Desi Trucker: an orange Punjab truck with a Rabb Rakha crown and a tarp-covered trala on NH-44.",
-      "tags": ["3D", "Driving", "Simulation"],
-      "status": "live"
+      "tags": [
+        "3D",
+        "Driving",
+        "Simulation"
+      ],
+      "status": "live",
+      "lobbyTitle": "Pindan Wale",
+      "save": {
+        "map": "desi-trucker:map",
+        "road": "desi-trucker:road"
+      },
+      "scenes": [
+        {
+          "id": "highway",
+          "name": "GT Road",
+          "line": "Load your truck, get through the traffic on NH-44 and back it into the bay before time runs out.",
+          "focus": "78% 50%",
+          "start": {
+            "map": "first"
+          },
+          "road": true
+        },
+        {
+          "id": "punjab",
+          "name": "Ludhiana to Amritsar",
+          "line": "The long haul: toll plazas, flyovers, river bridges and the towns in between.",
+          "focus": "72% 50%",
+          "start": {
+            "map": "punjab"
+          },
+          "road": true
+        },
+        {
+          "id": "hill",
+          "name": "Jammu to Srinagar",
+          "line": "Hairpins, tunnels and steep drops. Pick the right gear or cook your brakes.",
+          "focus": "55% 50%",
+          "start": {
+            "map": "jammu"
+          },
+          "road": true
+        },
+        {
+          "id": "mud",
+          "name": "Mud track",
+          "line": "Ruts deep enough to swallow a wheel. Lock the axles, or call a tractor to pull you out.",
+          "focus": "82% 50%",
+          "start": {
+            "map": "mud",
+            "truck": "dara"
+          }
+        },
+        {
+          "id": "river",
+          "name": "River crossing",
+          "line": "Take a 4x4 from the village to the main road, straight through the water if you dare.",
+          "focus": "85% 50%",
+          "start": {
+            "map": "bet",
+            "truck": "open"
+          }
+        },
+        {
+          "id": "farm",
+          "name": "Farm work",
+          "line": "Load the potato sacks, then get the trolley out of a wet field and up to the road.",
+          "focus": "72% 50%",
+          "start": {
+            "map": "farm"
+          }
+        },
+        {
+          "id": "bus",
+          "name": "Town bus",
+          "line": "Pull in straight, let everyone board and keep to the timetable.",
+          "focus": "92% 50%",
+          "start": {
+            "map": "first",
+            "bus": "town"
+          },
+          "road": true
+        }
+      ]
     },
     {
       "slug": "rishtedaar-seating",
@@ -44,7 +129,11 @@
       "outDir": "dist-site",
       "image": "../rishtedaar-seating/public/og.png",
       "imageAlt": "Rishtedaar Seating: the bride and groom on stage above a table of wedding relatives.",
-      "tags": ["Daily puzzle", "Wedding", "Logic"],
+      "tags": [
+        "Daily puzzle",
+        "Wedding",
+        "Logic"
+      ],
       "status": "hold"
     },
     {
@@ -57,7 +146,11 @@
       "outDir": "dist-site",
       "image": "../golgappa-rush/public/og.png",
       "imageAlt": "Golgappa Rush: green pani pouring from a matka into a puri at an evening street stall.",
-      "tags": ["Timing", "Street food", "Touch"],
+      "tags": [
+        "Timing",
+        "Street food",
+        "Touch"
+      ],
       "status": "hold"
     }
   ]
