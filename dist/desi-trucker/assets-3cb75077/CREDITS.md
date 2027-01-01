@@ -170,6 +170,7 @@ tools/asset-build/ktx2.mjs), and pictures that several of them share lie in `mod
 | `audio/pehalwan_idle.*, audio/pehalwan_high.*` | https://freesound.org/s/277495/ | Zabuhailo | CC-BY 4.0 (credit: "tractor.flac" by Zabuhailo, CC-BY 4.0) | Modified: the idle and a pull cut, brought to one note by varispeed, looped, levelled; WebM/Opus and M4A/AAC |
 | `audio/jatha_idle.*, audio/jatha_high.*` | https://freesound.org/s/737779/ | Vrymaa | CC0 | Modified: "Tractor - Lamborghini": the idle and a pull cut, brought to one note by varispeed, looped, levelled; WebM/Opus and M4A/AAC |
 | `audio/mini_idle.*, audio/mini_low.*, audio/mini_high.*` | https://freesound.org/s/505519/ | Aldergrove_Studios | CC-BY 4.0 (credit: "Minibus SFX - start, idle drive, stop, engine off" by Aldergrove_Studios, CC-BY 4.0) | Modified: the idle and two pulls cut, brought to one note by varispeed, looped, levelled; WebM/Opus and M4A/AAC |
+| `audio/tourvan_idle.*, audio/tourvan_low.*, audio/tourvan_high.*` | https://commons.wikimedia.org/wiki/File:WWS_Forklifttruck.ogg | Work With Sounds / Werstas | CC-BY 4.0 (credit: "WWS Forklifttruck" by Work With Sounds / Werstas, CC-BY 4.0) | Modified: the idle, the working revs and one race of the engine cut, brought to one note by varispeed, looped, levelled; WebM/Opus and M4A/AAC |
 | `audio/trala_idle.*` | https://freesound.org/s/435656/ | YellowJacketStudios | CC0 | Modified: "FORD LTL 9000_engine start and idle.wav": a steady stretch cut, brought to one note by varispeed, looped, levelled; WebM/Opus and M4A/AAC |
 | `audio/trala_mid.*, audio/trala_high.*` | https://freesound.org/s/451935/ | kyles | CC0 | Modified: "truck mack transport semi trailer idle at red light and pull away slow long diesel rev.flac": the pull away and the run after it cut, brought to one note by varispeed, looped, levelled; WebM/Opus and M4A/AAC |
 | `audio/hard_low.*, audio/hard_high.*` | https://freesound.org/s/675226/ | craigsmith | CC0 | Modified: "S07-29 Land Rover starts drives 35 mph over grassy terrain..wav": a steady run and a pull cut, brought to one note by varispeed, looped, levelled; WebM/Opus and M4A/AAC |
@@ -502,3 +503,5 @@ The hamals in the loading scene are varied labourers from the people set below (
 ## The Maps screen
 
 `maps/*.webp` are screenshots of this game, made by `tools/maps/shoot.mjs`: everything seen in them is credited above.
+
+`story/kalam.webp` is a screenshot of this game too, made by `tools/story/picture.mjs`.

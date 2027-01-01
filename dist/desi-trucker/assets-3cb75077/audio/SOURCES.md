@@ -182,3 +182,17 @@ Stretched most: the top loops of Jatha, Lambardar and Zimidar run at 1.5 to 1.8 
 Passed over: 637892 (kyles, CC0; an old rattling tractor, by the recordist of `tractor_*` and perhaps the same machine), 696674 and 592655 (dibko; too far away), 440508 (a tractor idling only), the twin and single of the same museum, and BigSoundBank, whose robots.txt asks that programs do not fetch its sounds.
 In the game's own mix the tractors measure -17.5 to -18.8 LUFS over a run up through the revs. On a small speaker the closest three idles are Kisan, Jatha and the Nawab, 2.0 dB apart over the bands: just at the floor the test asks for, so hear those first.
 Nobody has listened to these either.
+
+## The tourist van, 1 Jan 2027
+
+Until now it borrowed the mini bus's `mini_*`. Now `tourvan_*`, all three from Commons, [WWS Forklifttruck](https://commons.wikimedia.org/wiki/File:WWS_Forklifttruck.ogg) (Work With Sounds / Werstas, recordist Aki Laulajainen, CC-BY 4.0 read on the page; the original, Ogg Vorbis).
+It is a stand-in by body and a match by engine: a small diesel forklift, "15 diesel" on its page. That model line carries a four-cylinder diesel of 2.5 litres (lectura-specs.com, FD 15 K, 1999 to 2004); which year was recorded is not said. Four cylinders, counted off the comb (lines at 2.25, 2.5 and 3.25 times the note).
+
+| File | Seconds used | Note, Hz | rpm |
+|---|---|---|---|
+| `tourvan_idle` | 49.5 to 56.7 | 23.7 | 711 |
+| `tourvan_low` | 18.1 to 23.1 | 30.0 | 900 |
+| `tourvan_high` | 38.8 to 41 | 55.0 | 1650 |
+
+`tourvan_high` is a loop of 1.6 s, listen for its repeat; at full revs (2400) it runs 1.45 times its own speed. Nobody has listened to these.
+Passed over: WWS Tarpan van (Commons, CC-BY 4.0; a real diesel van, but three cylinders by its comb), two car clips taken from YouTube (Commons, CC-BY 3.0; their licence review is still open). Commons files under CC BY-SA only were not considered.
