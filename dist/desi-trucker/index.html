@@ -8,6 +8,18 @@
     <link rel="apple-touch-icon" href="/desi-trucker/apple-touch-icon.png" />
     <style>html{background:#0d1520}#stage{position:fixed;inset:0}#mapcard{z-index:60;color:#f6ead0;background:#09090c;font-family:Barlow Condensed,Arial Narrow,sans-serif;position:absolute;inset:0}#mapcard img{object-fit:cover;width:100%;height:100%;position:absolute;inset:0}#mapcard div{background:radial-gradient(70% 46%,#09090cdb,#09090c6b);flex-direction:column;justify-content:center;align-items:center;gap:14px;display:flex;position:absolute;inset:0}#mapcard s{background:#f6ead03d;width:min(560px,78vw);height:10px;display:block;overflow:hidden}#mapcard i{transform-origin:0;background:#ffc638;height:100%;transition:transform .2s linear;display:block;transform:scaleX(0)}#mapcard p{text-align:center;margin:0;font-size:22px;line-height:28px}#slowstart{z-index:61;color:#f6ead0;text-align:center;flex-direction:column;align-items:center;gap:14px;padding:0 24px;font-family:Barlow Condensed,Arial Narrow,sans-serif;display:flex;position:absolute;bottom:12%;left:0;right:0}#slowstart p{margin:0;font-size:22px;line-height:28px}#slowstart button{appearance:none;color:#17130c;text-transform:uppercase;background:#ffc638;border:0;padding:12px 22px;font:600 20px/1 Barlow Condensed,Arial Narrow,sans-serif}</style>
     <script>
+      // A file of the program that is refused before the game is up: in the first seconds after a release the host may say 404 to a file that is there (seen on the live site, 1 Jan 2027). The page starts again by
+      // itself, up to four times in two minutes, a little later each time; then the message below is what is left. Once the game is up it sees to its own downloads.
+      (function () {
+        var KEY = 'desi-trucker:again', going = false, HOME = new URL('.', location.href).href; // only the game's own files: a portal's script that a blocker refuses is not ours to wait for
+        function again() {
+          if (going || (document.getElementById('ui') && document.getElementById('ui').children.length) || document.getElementById('loadsteps')) return;
+          var q = []; try { q = JSON.parse(sessionStorage.getItem(KEY) || '[]').filter(function (t) { return Date.now() - t < 120000; }); q.push(Date.now()); sessionStorage.setItem(KEY, JSON.stringify(q)); } catch (e) { return; } // nothing is kept here: no count, so no going round for ever
+          if (q.length > 4) return; going = true; setTimeout(function () { location.reload(); }, 1000 * q.length);
+        }
+        addEventListener('error', function (e) { var t = e.target, u = t && (t.src || t.href); if (u && u.indexOf(HOME) === 0 && (t.tagName === 'SCRIPT' || t.tagName === 'LINK') && /\.(js|css)(\?|$)/.test(u)) again(); }, true);
+        addEventListener('vite:preloadError', again);
+      })();
       // Nothing on the page after 15 s: the program itself has not come. Say so, with a way to try again; it goes by itself if the game does come. This stands before the style sheet, because a browser runs
       // and paints nothing that comes after a sheet it still waits for; a sheet that hangs is asked for again, and the page goes on without it meanwhile.
       setTimeout(function () {
@@ -36,33 +48,33 @@
     <meta name="twitter:title" content="Desi Trucker: Pindan Wale" />
     <meta name="twitter:description" content="Pick your truck, haul it down GT Road from Ludhiana and back it into the mandi bay. Chalo, Pindan Wale!" />
     <meta name="twitter:image" content="https://games.manjodh.org/desi-trucker/og.png" />
-    <script type="module" crossorigin src="/desi-trucker/assets-c6c4546a/index--DlEx1vN.js"></script>
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/rolldown-runtime-Dl_DZoUm.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/grid-Bj8czebY.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/legacy-DBzLgDaP.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/hill-slides-DdRLQ5D6.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/economy-BSu5M7kR.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/relief-LuTmqU0E.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/bus-Dcjna58Z.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/three.core-Bi5gHggb.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/later-B5gNUeWF.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/BufferGeometryUtils-YNG4OYE7.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/people-vpMxivTA.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/stops-DlfB23IO.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/prop-models-CgLAfU2J.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/audio-load-BE261oXv.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/controls-Cajuk8Lj.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/SkeletonUtils-CHxfGqZJ.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/maps-gTtN5WbL.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/money-BqYrMYl9.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/ui-Dq1VF39I.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/yard-sets-CMn02uOp.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/scene-hgvXKpZ5.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/mountain-uniforms-BPC8g6AF.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/coach-DHwbSSQx.js">
-    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-c6c4546a/rest-B22GQG3E.js">
-    <link rel="stylesheet" crossorigin href="/desi-trucker/assets-c6c4546a/ui-tk8sgJdw.css">
-    <link rel="stylesheet" crossorigin href="/desi-trucker/assets-c6c4546a/index-C7GKWWEp.css">
+    <script type="module" crossorigin src="/desi-trucker/assets-d56d92c1/index-DX4tK4Hu.js"></script>
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/grid-Bj8czebY.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/legacy-DBzLgDaP.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/hill-slides-DdRLQ5D6.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/economy-BSu5M7kR.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/relief-LuTmqU0E.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/bus-Dcjna58Z.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/three.core-Bi5gHggb.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/later-B5gNUeWF.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/BufferGeometryUtils-YNG4OYE7.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/people-DgY9bGya.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/stops-DlfB23IO.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/prop-models-Fzt8IeTY.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/audio-load-BE261oXv.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/controls-Cajuk8Lj.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/SkeletonUtils-CHxfGqZJ.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/maps-gTtN5WbL.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/money-BqYrMYl9.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/ui-DqoIkzJ8.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/yard-sets-CMn02uOp.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/scene-2ROqzmht.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/mountain-uniforms-BPC8g6AF.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/coach-DHwbSSQx.js">
+    <link rel="modulepreload" crossorigin href="/desi-trucker/assets-d56d92c1/rest-B22GQG3E.js">
+    <link rel="stylesheet" crossorigin href="/desi-trucker/assets-d56d92c1/ui-tk8sgJdw.css">
+    <link rel="stylesheet" crossorigin href="/desi-trucker/assets-d56d92c1/index-C7GKWWEp.css">
   </head>
   <body>
     <div id="stage">
